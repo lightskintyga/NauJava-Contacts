@@ -33,6 +33,9 @@
     </tr>
     </tbody>
 </table>
+<form th:action="@{~/logout}" method="post">
+    <button type="submit" style="margin-top: 10px">Выйти</button>
+</form>
 <p th:if="${#lists.isEmpty(contacts)}">No contacts found.</p>
 </body>
 </html>

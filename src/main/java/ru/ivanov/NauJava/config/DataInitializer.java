@@ -6,12 +6,16 @@ import org.springframework.context.annotation.Configuration;
 import ru.ivanov.NauJava.entity.*;
 import ru.ivanov.NauJava.repository.*;
 import java.time.LocalDate;
+import ru.ivanov.NauJava.service.AppUserService;
 
 @Configuration
 public class DataInitializer {
 
     @Autowired private CompanyRepository companyRepository;
     @Autowired private ContactRepository contactRepository;
+
+    @Autowired
+    private AppUserService userService;
 
     @PostConstruct
     public void init() {
@@ -28,6 +32,15 @@ public class DataInitializer {
         Contact jane = new Contact("Jane", "Smith", "Manager");
         jane.setCompany(google);
         contactRepository.save(jane);
+
+        if (userService.findByUsername("admin") == null) {
+            AppUser admin = new AppUser("admin", "admin", "ROLE_ADMIN");
+            userService.saveUser(admin);
+        }
+        if (userService.findByUsername("user") == null) {
+            AppUser user = new AppUser("user", "user", "ROLE_USER");
+            userService.saveUser(user);
+        }
 
         System.out.println("Demo data: 1 company, 2 contacts");
     }
