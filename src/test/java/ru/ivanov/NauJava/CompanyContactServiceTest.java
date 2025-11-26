@@ -1,5 +1,6 @@
 package ru.ivanov.NauJava;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,6 +26,12 @@ class CompanyContactServiceTest {
 
     @Autowired
     private ContactRepository contactRepository;
+
+    @BeforeEach
+    void cleanDb() {
+        contactRepository.deleteAll();
+        companyRepository.deleteAll();
+    }
 
     @Test
     void testCreateCompanyWithContact_Success() {

@@ -1,5 +1,7 @@
 package ru.ivanov.NauJava.service;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +16,9 @@ public class CompanyContactService {
     private final CompanyRepository companyRepository;
     private final ContactRepository contactRepository;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Autowired
     public CompanyContactService(CompanyRepository companyRepository,
                                  ContactRepository contactRepository) {
@@ -23,7 +28,9 @@ public class CompanyContactService {
 
     @Transactional
     public void createCompanyWithContact(Company company, Contact contact) {
+
         companyRepository.save(company);
+
         contact.setCompany(company);
         contactRepository.save(contact);
     }
