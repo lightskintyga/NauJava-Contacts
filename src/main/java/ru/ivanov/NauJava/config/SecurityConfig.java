@@ -18,6 +18,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/registration", "/login", "/logout", "/css/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").hasRole("ADMIN")
+                        .requestMatchers("/web/reports/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
